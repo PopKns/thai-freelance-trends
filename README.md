@@ -9,6 +9,18 @@ Fastwork *ไม่มีวันที่สร้าง* ให้ดูต�
 > โปรเจกต์พี่น้องของ [thai-freelance-market-analysis](https://github.com/PopKns/thai-freelance-market-analysis)
 > (วิเคราะห์ตลาด ณ ปัจจุบัน) — ตัวนี้เพิ่ม **มิติเวลา** เข้าไป
 
+## ผลลัพธ์ย่อ (2019 → 2025)
+
+จาก **56,166 gig** — งานดิจิทัลที่ AI ทำแทนได้หดส่วนแบ่งทั้งแผง, งานที่ต้องมีตัวตน/ตัดสินใจเฉพาะโต:
+
+- 📉 **หด:** การตลาด −8.9pp (slope −1.15/ปี, R²=0.85), เว็บ/โปรแกรมมิ่ง −6.5pp, ออกแบบกราฟิก −4.8pp, ภาพ/เสียง −3.8pp
+- 📈 **โต:** ธุรกิจ/ที่ปรึกษา +4.4pp (R²=0.86), เขียน/แปล, สถาปัตย์ (ไลฟ์สไตล์ +15.8pp แต่ผันผวน — ดู caveat)
+- 🤖 **หลัง AI (2023):** 4 หมวดดิจิทัลหดพร้อมกัน −3.4 ถึง −4.4pp
+
+![category movers](./docs/figures/category_movers.png)
+
+> รายละเอียด + กราฟทั้งหมด + ข้อควรระวัง → **[`FINDINGS.md`](./FINDINGS.md)**
+
 ## ปัญหา & ไอเดีย
 
 หน้า gig ของ Fastwork (`__NEXT_DATA__`) **ไม่มี field วันที่สร้าง/เผยแพร่เลย** → snapshot
@@ -17,8 +29,8 @@ Fastwork *ไม่มีวันที่สร้าง* ให้ดูต�
 มาแยกหมวด (จาก slug ใน URL) → ประกอบเป็น "ส่วนแบ่งของแต่ละหมวดในแต่ละปี"
 
 ```
-Wayback CDX API ──▶ collect_cdx.py ──▶ parse.py ──▶ trends.py
-(96k gig captures)   ดึง+cache+paginate   URL→(หมวด,ปี)   ส่วนแบ่ง%/ปี + AI signal
+Wayback CDX ──▶ collect_cdx.py ──▶ parse.py ──▶ categories.py ──▶ trends.py ──▶ viz.py
+(96k captures)  ดึง+cache+paginate   URL→(slug,ปี)  slug→13 หมวด    share/slope/era   charts
 ```
 
 ## ⚠️ Methodology & caveats (อ่านก่อนเชื่อตัวเลข)
@@ -39,10 +51,14 @@ Wayback CDX API ──▶ collect_cdx.py ──▶ parse.py ──▶ trends.py
 ```bash
 pip install -r requirements.txt
 
-python src/collect_cdx.py --limit 5000   # ดึงตัวอย่างเร็วๆ (หรือไม่ใส่ --limit = ดึงครบ)
+python src/collect_cdx.py --limit 5000   # ดึงตัวอย่างเร็วๆ (หรือไม่ใส่ --limit = ดึงครบ ~96k)
 python src/parse.py                       # -> data/gig_history.parquet (anonymized)
-python src/trends.py                      # ส่วนแบ่งหมวด/ปี + top movers + AI signal
+python src/trends.py                      # ส่วนแบ่งหมวด/ปี + slope/R² + before-after AI + AI signal
+python src/viz.py                         # -> docs/figures/*.png
 ```
+
+`categories.py` ม้วน subcategory slug → 13 หมวดใหญ่ (จาก `category_map.json`, ~98% coverage);
+`build_category_map.py` สร้าง map ใหม่ได้จาก taxonomy ของ repo พี่น้อง
 
 ## การพัฒนา
 

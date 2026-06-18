@@ -57,3 +57,16 @@ def test_trend_stats_detects_steady_rise():
     rising = out[out["slug"] == "rising"].iloc[0]
     assert rising["slope_pp_per_yr"] > 5      # ~+10pp/yr
     assert rising["r2"] > 0.95                # near-perfect linear fit
+
+
+def test_era_share_pre_post_delta():
+    df = pd.DataFrame(
+        {
+            "slug": ["a"] * 3 + ["b"] + ["a"] + ["b"] * 3,
+            "year": ["2019", "2020", "2021", "2022"] + ["2023", "2024", "2024", "2025"],
+        }
+    )
+    out = trends.era_share(df, split_year=2023, dim="slug")
+    # 'a' dominates pre (3/4) and is minority post (1/4) -> negative delta
+    assert out.loc["a", "delta_pp"] < 0
+    assert out.loc["b", "delta_pp"] > 0

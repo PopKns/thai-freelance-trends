@@ -74,6 +74,22 @@ def trend_stats(df: pd.DataFrame, dim: str = "category", min_year_gigs: int = 20
     return pd.DataFrame(rows).sort_values("slope_pp_per_yr", ascending=False).reset_index(drop=True)
 
 
+def era_share(df: pd.DataFrame, split_year: int = 2023, dim: str = "category") -> pd.DataFrame:
+    """Share (%) of each category before vs after `split_year`, and the delta.
+
+    Default split = 2023, when generative AI (ChatGPT/Midjourney) went mainstream.
+    Caveat: share is relative (a category can fall just because another rose) and
+    this is correlation, not proof of causation — see README.
+    """
+    d = df[df["year"].astype(int).between(2019, 2025)].copy()
+    d["era"] = np.where(d["year"].astype(int) < split_year, "pre", "post")
+    counts = d.groupby(["era", dim]).size().rename("n").reset_index()
+    counts["share"] = counts["n"] / counts.groupby("era")["n"].transform("sum") * 100
+    pivot = counts.pivot(index=dim, columns="era", values="share").fillna(0.0)
+    pivot["delta_pp"] = pivot.get("post", 0.0) - pivot.get("pre", 0.0)
+    return pivot[["pre", "post", "delta_pp"]].sort_values("delta_pp").round(2)
+
+
 def ai_signal(df: pd.DataFrame) -> pd.DataFrame:
     """Share of AI-related slugs per year (heuristic — undercounts; see caveats)."""
     d = df.copy()
