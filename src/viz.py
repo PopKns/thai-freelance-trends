@@ -10,14 +10,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib
+import matplotlib.pyplot as plt
+import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
-
-import categories  # noqa: E402
-import trends  # noqa: E402
+import categories
+import trends
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "gig_history.parquet"

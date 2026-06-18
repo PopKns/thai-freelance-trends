@@ -55,7 +55,11 @@ python src/collect_cdx.py --limit 5000   # ดึงตัวอย่างเ�
 python src/parse.py                       # -> data/gig_history.parquet (anonymized)
 python src/trends.py                      # ส่วนแบ่งหมวด/ปี + slope/R² + before-after AI + AI signal
 python src/viz.py                         # -> docs/figures/*.png
+
+streamlit run dashboard/app.py            # dashboard 4 แท็บ (interactive)
 ```
+
+📓 รายงานแบบอ่านได้เลย (charts ฝังในตัว): [`notebooks/report.ipynb`](./notebooks/report.ipynb)
 
 `categories.py` ม้วน subcategory slug → 13 หมวดใหญ่ (จาก `category_map.json`, ~98% coverage);
 `build_category_map.py` สร้าง map ใหม่ได้จาก taxonomy ของ repo พี่น้อง
