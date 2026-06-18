@@ -40,3 +40,20 @@ def test_top_movers_has_delta():
     assert "delta_pp" in mv.columns
     # ai-content went 0% -> ~67%, should be the top gainer
     assert mv["delta_pp"].iloc[0] > 0
+
+
+def _trend_df():
+    # slug whose share rises 10 -> 40% steadily over 4 years (+ filler to hit min gigs)
+    rows = []
+    rising = {"2019": 10, "2020": 20, "2021": 30, "2022": 40}
+    for yr, k in rising.items():
+        rows += [{"slug": "rising", "year": yr}] * k
+        rows += [{"slug": "filler", "year": yr}] * (100 - k)
+    return pd.DataFrame(rows)
+
+
+def test_trend_stats_detects_steady_rise():
+    out = trends.trend_stats(_trend_df(), dim="slug", min_year_gigs=50)
+    rising = out[out["slug"] == "rising"].iloc[0]
+    assert rising["slope_pp_per_yr"] > 5      # ~+10pp/yr
+    assert rising["r2"] > 0.95                # near-perfect linear fit
