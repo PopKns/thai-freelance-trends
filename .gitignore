@@ -1,0 +1,21 @@
+# data & cache — raw CDX dumps contain usernames (in URLs); never commit
+data/
+*.parquet
+*.csv
+
+# ...except a sanitized public dataset for a future dashboard/deploy
+!data_public/
+!data_public/*.parquet
+
+# secrets & local config
+.env
+config.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/

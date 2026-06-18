@@ -1,0 +1,3 @@
+# Report the repo as Python, not Jupyter Notebook / data.
+*.ipynb linguist-vendored
+*.parquet linguist-vendored

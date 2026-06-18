@@ -1,0 +1,7 @@
+{
+  "cdx_endpoint": "http://web.archive.org/cdx/search/cdx",
+  "target_prefix": "fastwork.co/user",
+  "user_agent": "thai-freelance-trends/0.1 (research portfolio; contact: pop.kns@gmail.com)",
+  "rate_limit_seconds": 1.0,
+  "page_size": 20000
+}
