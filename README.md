@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/PopKns/thai-freelance-trends/actions/workflows/ci.yml/badge.svg)
 
+🔗 **Live dashboard:** https://thai-freelance-trends-dvynwtjqmevbmtt7xfnudg.streamlit.app/
+
 ตลาดฟรีแลนซ์ไทยเปลี่ยนไปยังไงในรอบหลายปี — งานหมวดไหน**โต**, หมวดไหน**หด** (โดยเฉพาะหลัง
 generative AI เข้ามา) — สร้างใหม่จาก **Internet Archive (Wayback Machine)** เพราะหน้า gig ของ
 Fastwork *ไม่มีวันที่สร้าง* ให้ดูตรงๆ
